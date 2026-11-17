@@ -10,13 +10,18 @@ extern std::wstring* nameArr;
 extern size_t* counterArr;
 extern double* priceArr;
 
-extern size_t maxStorageSize = SIZE_MAX;
-extern size_t currentStorageSize = 0;
+extern size_t maxStorageSize;
+extern size_t currentStorageSize;
+
+extern double maxPrice;
 
 
 void CreateStorage(int mode = 0);
 void ShowStorage(int mode = 0);
 
 void AddProduct();
+void RemvoProduct();
+void ChangePrice();
+
 
 #endif // !_STORAGE_H_
