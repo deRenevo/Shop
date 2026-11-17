@@ -22,4 +22,6 @@ void FillArray(T* array, T* staticArray, size_t size)
 	}
 }
 
+bool IsNumber(const std::wstring& string);
+
 #endif // !_SERVICE_FUNCTION_H_

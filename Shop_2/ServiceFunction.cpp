@@ -1,8 +1,32 @@
 #include "ServiceFunction.h"
+#include <synchapi.h>
 
 bool bIsStorageCreated = false;
 
 void GetLine(std::wstring& str)
 {
 	std::getline(std::wcin, str, L'\n');
+}
+
+bool IsNumber(const std::wstring& string)
+{
+	if (string.size() <= 0 || string.size() >= 10)
+	{
+		std::wcout << L"Ошибка длины\n";
+		Sleep(1500);
+		return false;
+	}
+
+
+	for (size_t i = 0; i < string.size(); ++i)
+	{
+		if (std::isdigit(string[i]))
+		{
+			std::wcout << L"Некоректно введненные данные\n\n\n";
+			Sleep(1500);
+			return false;
+		}
+	}
+
+	return true;
 }

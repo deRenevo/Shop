@@ -41,7 +41,6 @@ int main(int arg, char* args)
 		delete[] nameArr;
 		delete[] counterArr;
 		delete[] priceArr;
-
 	}
 
 	return 0;
