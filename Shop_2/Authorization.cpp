@@ -93,7 +93,7 @@ void SuperAdminMenu()
 
 		std::wstring choose;
 		GetLine(choose);
-		
+
 		if (choose == L"1")
 		{
 
@@ -108,15 +108,15 @@ void SuperAdminMenu()
 		}
 		else if (choose == L"4")
 		{
-
+			RemoveProduct();
 		}
 		else if (choose == L"5")
 		{
-
+			ChangePrice();
 		}
 		else if (choose == L"6")
 		{
-
+			ChangeStorage();
 		}
 		else if (choose == L"7")
 		{
@@ -126,7 +126,7 @@ void SuperAdminMenu()
 		{
 
 		}
-		else 
+		else
 		{
 			Err();
 		}

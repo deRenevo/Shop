@@ -4,15 +4,6 @@
 #include <string>
 #include <iostream>
 
-void GetLine(std::wstring& str);
-
-inline void Err()
-{
-	std::wcout << L"Некоректный ввод" << std::endl;
-}
-
-extern bool bIsStorageCreated;
-
 template<typename T>
 void FillArray(T* array, T* staticArray, size_t size)
 {
@@ -22,6 +13,31 @@ void FillArray(T* array, T* staticArray, size_t size)
 	}
 }
 
+template<typename T>
+void ArrPushBack(T*& arr, size_t size)
+{
+	++size;
+	T* newArr = new T[size];
+
+	for (size_t i = 0; i < (size - 1); ++i)
+	{
+		newArr[i] = arr[i];
+	}
+
+	std::swap(newArr, arr);
+	delete[] newArr;
+}
+
+void GetLine(std::wstring& str);
+
+inline void Err()
+{
+	std::wcout << L"Некоректный ввод" << std::endl;
+}
+
+extern bool bIsStorageCreated;
+
 bool IsNumber(const std::wstring& string);
+bool IsNotSame(std::wstring& chooseString, std::wstring* nameArray, size_t size);
 
 #endif // !_SERVICE_FUNCTION_H_

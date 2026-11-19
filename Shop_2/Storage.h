@@ -20,8 +20,12 @@ void CreateStorage(int mode = 0);
 void ShowStorage(int mode = 0);
 
 void AddProduct();
-void RemvoProduct();
+void RemoveProduct();
 void ChangePrice();
+void ChangeStorage();
+void ChangeProductName();
+
+void RemoveProduct();
 
 
 #endif // !_STORAGE_H_
