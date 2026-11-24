@@ -25,6 +25,7 @@ void RemoveProduct();
 void ChangePrice();
 void ChangeStorage();
 void ChangeProductName();
+void ChangeMaxStorageLimits();
 
 void RemoveProduct();
 void DeleteProduct();
