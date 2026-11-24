@@ -28,6 +28,27 @@ void ArrPushBack(T*& arr, size_t size)
 	delete[] newArr;
 }
 
+template<typename T>
+void ArrayDeleteByIndex(T*& arr, size_t size, size_t index)
+{
+	--size;
+	T* newArr = new T[size];
+
+	for (size_t i = 0, j = 0; i < size; ++i, ++j)
+	{
+		if (j == index)
+		{
+			++j;
+		}
+
+		newArr[i] = arr[j];
+	}
+
+	std::swap(newArr, arr);
+	delete[] newArr;
+}
+
+
 void GetLine(std::wstring& str);
 
 inline void Err()

@@ -1,0 +1,8 @@
+/* Visual Studio Settings File */
+{
+  "environment.visualExperience.colorTheme": "dark",
+  "environment.visualExperience.systemLightTheme": "dark",
+  "environment.visualExperience.systemDarkTheme": "dark",
+  "environment.visualExperience.enableThemeAgnosticFonts": false,
+  "environment.visualExperience.useCompactSpacing": false
+}

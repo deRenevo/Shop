@@ -1,5 +1,6 @@
 #include "ServiceFunction.h"
 #include <Windows.h>
+#include <cwctype>
 
 bool bIsStorageCreated = false;
 
@@ -20,7 +21,7 @@ bool IsNumber(const std::wstring& string)
 
 	for (size_t i = 0; i < string.size(); ++i)
 	{
-		if (!std::isdigit(string[i]))
+		if (!std::iswdigit(string[i]))
 		{
 			std::wcout << L"Некоректно введненные данные\n\n\n";
 			Sleep(1500);

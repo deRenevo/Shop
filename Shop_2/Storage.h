@@ -19,6 +19,7 @@ extern double maxPrice;
 void CreateStorage(int mode = 0);
 void ShowStorage(int mode = 0);
 
+void AddNewProduct();
 void AddProduct();
 void RemoveProduct();
 void ChangePrice();
@@ -26,6 +27,7 @@ void ChangeStorage();
 void ChangeProductName();
 
 void RemoveProduct();
+void DeleteProduct();
 
 
 #endif // !_STORAGE_H_

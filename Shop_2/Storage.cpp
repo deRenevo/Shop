@@ -1,4 +1,6 @@
 #include "Storage.h"
+#include "Account.h"
+
 #include <iomanip>
 #include <Windows.h>
 
@@ -126,7 +128,7 @@ void ShowStorage(int mode)
 		}
 		std::wcout << std::endl << std::endl;
 	}
-	else if (4)
+	else if (mode == 4)
 	{
 		system("cls");
 
@@ -303,6 +305,75 @@ void RemoveProduct()
 	}
 }
 
+void DeleteProduct()
+{
+	std::wstring chooseId, pass;
+	int id;
+
+	while (true)
+	{
+		system("cls");
+
+		ShowStorage(4);
+
+		std::wcout << L"Введите ID товараи или \"exit\"";
+		GetLine(chooseId);
+		if (chooseId == L"exit" || chooseId == L"Exit")
+		{
+			std::wcout << L"Выход";
+			Sleep(1600);
+			return;
+		}
+		if (IsNumber(chooseId))
+		{
+			id = std::stoi(chooseId) - 1;
+			if (id < 0 || id > sizeSt - 1)
+			{
+				Err();
+			}
+			else
+			{
+				std::wcout << L"Подтвердите удаления товара ведя пароль супер админа: ";
+				GetLine(pass);
+
+				if (pass == PassArray[0])
+				{
+					std::wcout << L"Loading";
+
+					for (size_t i = 0; i < 3; ++i)
+					{
+						Sleep(600);
+						std::wcout << L".";
+					}
+					Sleep(650);
+
+					currentStorageSize -= counterArr[id];
+
+					ArrayDeleteByIndex(idArr, sizeSt, id);
+					ArrayDeleteByIndex(nameArr, sizeSt, id);
+					ArrayDeleteByIndex(counterArr, sizeSt, id);
+					ArrayDeleteByIndex(priceArr, sizeSt, id);
+
+					--sizeSt;
+
+					for (size_t i = id; i < sizeSt; i++)
+					{
+						idArr[i] = i + 1;
+					}
+
+					Sleep(1600);
+					continue;
+				}
+				else
+				{
+					Err();
+				}
+			}
+
+		}
+	}
+}
+
 void ChangePrice()
 {
 	std::wstring chooseId, choosePrice, choose;
@@ -408,6 +479,10 @@ void ChangeStorage()
 		{
 			ChangeProductName();
 		}
+		else if (choose == L"3")
+		{
+			DeleteProduct();
+		}
 		else if (choose == L"0")
 		{
 			return;
@@ -421,7 +496,8 @@ void ChangeStorage()
 
 void ChangeProductName()
 {
-	std::wstring chooseName;
+	std::wstring chooseName, chooseCount, choosePrice, choose, chooseId;
+	std::size_t id;
 
 	while (true)
 	{
@@ -431,28 +507,43 @@ void ChangeProductName()
 
 		std::wcout << L"Введите название нового товара или \"exit\" для выхода: ";
 
-		GetLine(chooseName);
+		GetLine(chooseId);
 
-		if (chooseName == L"exit" || chooseName == L"Exit")
+		if (chooseId == L"exit" || chooseId == L"Exit")
 		{
 			std::wcout << L"Отмена" << std::endl << std::endl;
 			Sleep(1500);
 			return;
 		}
-		if (chooseName.size() < 3 || chooseName.size() > 40)
+
+		if (IsNumber(chooseId))
 		{
-			std::wcout << L"Ошибка длины название товара" << std::endl << std::endl;
-			Sleep(1500);
-			continue;
-		}
-		if (IsNotSame(chooseName, nameArr, sizeSt))
-		{
-			break;
-		}
-		else
-		{
-			std::wcout << L"Данный товар уже есть на складе" << std::endl << std::endl;
-			continue;
+			id = std::stoi(chooseId) - 1;
+
+			if (id < 0 || id > sizeSt - 1)
+			{
+				Err();
+			}
+			else
+			{
+				std::wcout << L"Введите новое название: ";
+				GetLine(chooseName);
+
+				if (chooseName.size() < 3 || chooseName.size() > 40)
+				{
+					std::wcout << L"Ошибка длинны названия\n";
+					Sleep(1600);
+					continue;
+				}
+				if (IsNotSame(chooseName, nameArr, sizeSt))
+				{
+					break;
+				}
+				else
+				{
+					std::wcout << L"Данный товар уже есть\n\n";
+				}
+			}
 		}
 	}
 }
