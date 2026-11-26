@@ -32,7 +32,7 @@ bool IsNumber(const std::wstring& string)
 	return true;
 }
 
-bool IsNotSame(std::wstring& string, std::wstring* nameArray, size_t size)
+bool IsNotSame(const std::wstring& string, std::wstring* nameArray, size_t size)
 {
 	for (size_t i = 0; i < size; ++i)
 	{

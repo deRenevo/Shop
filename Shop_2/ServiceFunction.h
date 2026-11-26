@@ -3,6 +3,7 @@
 
 #include <string>
 #include <iostream>
+#include <unordered_set>
 
 template<typename T>
 void FillArray(T* array, T* staticArray, size_t size)
@@ -59,6 +60,6 @@ inline void Err()
 extern bool bIsStorageCreated;
 
 bool IsNumber(const std::wstring& string);
-bool IsNotSame(std::wstring& chooseString, std::wstring* nameArray, size_t size);
+bool IsNotSame(const std::wstring& chooseString, std::wstring* nameArray, size_t size);
 
 #endif // !_SERVICE_FUNCTION_H_

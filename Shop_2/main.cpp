@@ -34,6 +34,8 @@ int main(int arg, char* args)
 	delete[] LoginArray;
 	delete[] PassArray;
 	delete[] StatusArray;
+	delete[] fineArr;
+	delete[] salesArr;
 
 	if (bIsStorageCreated)
 	{
