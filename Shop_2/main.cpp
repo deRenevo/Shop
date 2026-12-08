@@ -28,6 +28,8 @@ int main(int arg, char* args)
 	_setmode(_fileno(stdin), _O_U16TEXT);
 	_setmode(_fileno(stdout), _O_U16TEXT);
 
+	srand(time(NULL));
+
 	Start();
 
 	delete[] UserId;

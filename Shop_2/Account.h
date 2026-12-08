@@ -26,10 +26,14 @@ extern bool bIsSetCreated;
 
 void ShowUsers(int mode = 0);
 void ChangeAccounts();
+void ChangePass();
+void ChangeStatus();
 void CreateNewAccount();
 bool CheckLogin(const std::wstring& string);
 bool CheckPass(const std::wstring& string);
 
 void CreateSet();
+
+void DeleteAccount();
 
 #endif // !_ACCOUNT_H_
