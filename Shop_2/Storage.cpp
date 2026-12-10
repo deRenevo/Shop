@@ -69,6 +69,30 @@ void CreateStorage(int mode)
 	}
 }
 
+void CreateCustomStorage()
+{
+	std::wstring Choose;
+
+	while (true)
+	{
+		system("cls");
+		wprintf(L"Создание склада\n1-Добавить товар\n2-Выйти\nВвод: ");
+		GetLine(Choose);
+		if (Choose == L"1")
+		{
+			AddNewProduct();
+		}
+		else if (L"2")
+		{
+			break;
+		}
+		else
+		{
+			Err();
+		}
+	}
+}
+
 void ShowStorage(int mode)
 {
 	if (mode == 0)

@@ -48,7 +48,33 @@ void Start()
 		{
 			if (CurrentStatus == L"SuperAdmin")
 			{
-				CreateStorage();
+				while (true)
+				{
+					system("cls");
+
+					wprintf(L"Создать кастомный склад?\n1-Да\n2-Используется дефлот\nВвод: ");
+
+					std::wstring choose;
+
+					GetLine(choose);
+
+					if (L"1")
+					{
+						CreateCustomStorage();
+						break;
+					}
+					else if (L"2")
+					{
+						CreateStorage();
+						break;
+					}
+					else
+					{
+						Err();
+						continue;
+					}
+				}
+
 				SuperAdminMenu();
 			}
 			else if (CurrentStatus == L"Admin")
@@ -125,6 +151,10 @@ void SuperAdminMenu()
 		else if (choose == L"8")
 		{
 
+		}
+		else if (L"0")
+		{
+			return;
 		}
 		else
 		{

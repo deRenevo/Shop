@@ -17,6 +17,7 @@ extern double maxPrice;
 
 
 void CreateStorage(int mode = 0);
+void CreateCustomStorage();
 void ShowStorage(int mode = 0);
 
 void AddNewProduct();
