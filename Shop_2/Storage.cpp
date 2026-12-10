@@ -105,8 +105,6 @@ void ShowStorage(int mode)
 		{
 			std::wcout << idArr[i] << L"\t" << std::left << std::setw(20) << nameArr[i] << L"\t\t\t" << counterArr[i] << L"\t" << priceArr[i] << std::endl;
 		}
-
-		system("pause");
 	}
 	else if (mode == 1)
 	{

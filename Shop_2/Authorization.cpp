@@ -1,4 +1,5 @@
 #include "Authorization.h"
+#include "Selling.h"
 
 bool Login()
 {
@@ -58,12 +59,12 @@ void Start()
 
 					GetLine(choose);
 
-					if (L"1")
+					if (choose == L"1")
 					{
 						CreateCustomStorage();
 						break;
 					}
-					else if (L"2")
+					else if (choose == L"2")
 					{
 						CreateStorage();
 						break;
@@ -122,11 +123,12 @@ void SuperAdminMenu()
 
 		if (choose == L"1")
 		{
-
+			Sleing();
 		}
 		else if (choose == L"2")
 		{
 			ShowStorage();
+			system("pause");
 		}
 		else if (choose == L"3")
 		{

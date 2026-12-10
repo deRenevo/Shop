@@ -61,5 +61,6 @@ extern bool bIsStorageCreated;
 
 bool IsNumber(const std::wstring& string);
 bool IsNotSame(const std::wstring& chooseString, std::wstring* nameArray, size_t size);
+int IsNotSame(const int& id, std::size_t* idCkeckArray, std::size_t size);
 
 #endif // !_SERVICE_FUNCTION_H_

@@ -44,3 +44,17 @@ bool IsNotSame(const std::wstring& string, std::wstring* nameArray, size_t size)
 
 	return true;
 }
+
+int IsNotSame(const int& id, std::size_t* idCkeckArray, std::size_t size)
+{
+
+	for (size_t i = 0; i < size; ++i)
+	{
+		if (id == idCkeckArray[i] - 1)
+		{
+			return i;
+		}
+	}
+
+	return -1;
+}

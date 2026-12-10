@@ -3,7 +3,7 @@
 	
 #include "Storage.h"
 
-extern std::size_t checkSzie;
+extern std::size_t checkSize;
 extern std::size_t* idArrCheck;
 extern std::wstring* nameArrCheck;
 extern std::size_t* countArrCheck;
@@ -15,7 +15,9 @@ extern double nonCashIncome;
 extern double cashBox;
 
 
-void sleing();
+void Sleing();
+void PrintCheck(const double& totalSum);
+void CheckArrDeleter();
 
 	
 #endif // !_SELLING_H_
