@@ -4,28 +4,30 @@
 #include <iomanip>
 #include "Account.h"
 
-std::size_t checkSize = 0;
-std::size_t* idArrCheck = nullptr;
-std::wstring* nameArrCheck = nullptr;
-std::size_t* countArrCheck = nullptr;
-double*iceArrCheck = nullptr;
-double* totalPriceArrCheck = nullptr;
+std::size_t CheckSize = 0;
+std::size_t* IdArrCheck = nullptr;
+std::wstring* NameArrCheck = nullptr;
+std::size_t* CountArrCheck = nullptr;
+double* PriceArrCheck = nullptr;
+double* TotalPriceArrCheck = nullptr;
 
-double cashIncome = 0.;
-double nonCashIncome = 0.;
-double cashBox = rand() % 60000 + 6000;
+double CashIncome = 0.;
+double NonCashIncome = 0.;
+double CashBox = rand() % 60000 + 6000;
 
-void Sleing()
+void Selling()
 {
-	std::wstring ChooseId, ChooseCount, Choose, ChooseMoney;
-	bool bIsSelingBegin = false;
-	int id = 0, cardChance = 0, sleepTimer = 0;
-	std::size_t Count{};
-	double totalSum = 0, Money;
+	std::wstring ChooseId;
+	std::wstring ChooseCount;
+	std::wstring Choose;
+	std::wstring ChooseMoney;
+	bool bIsSellingBegin = false;
+	int Id = 0;
+	double TotalSum = 0;
 
 	while (true)
 	{
-		system("cls");
+		system("cls"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
 
 		ShowStorage();
 
@@ -35,7 +37,7 @@ void Sleing()
 		GetLine(ChooseId);
 
 
-		if ((ChooseId == L"Exit" || ChooseId == L"exit") && !bIsSelingBegin)
+		if ((ChooseId == L"Exit" || ChooseId == L"exit") && !bIsSellingBegin)
 		{
 			std::wcout << L"Завершение\n\n";
 			Sleep(1600);
@@ -45,8 +47,8 @@ void Sleing()
 		{
 			while (true)
 			{
-				system("cls");
-				PrintCheck(totalSum);
+				system("cls"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
+				PrintCheck(TotalSum);
 				std::wcout << L"Подтвердить покупку\n1-Да\n2-Добавить еще\n0-Выход\n";
 
 				GetLine(Choose);
@@ -55,9 +57,9 @@ void Sleing()
 				{
 					while (true)
 					{
-						system("cls");
-						PrintCheck(totalSum);
-						std::wcout << L"Выбор оплаты \n1-Нал\n2-Без Нал\n3-Вернуться\n";
+						system("cls"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
+						PrintCheck(TotalSum);
+						std::wcout << L"Выбор оплаты \n1-Нал\n2-Без Нал\n0-Вернуться\n";
 						GetLine(Choose);
 
 						if (Choose == L"1")
@@ -67,25 +69,28 @@ void Sleing()
 
 							if (IsNumber(ChooseMoney))
 							{
-								Money = std::stod(ChooseMoney);
-								if (Money < totalSum)
+								if (const double Money = std::stod(ChooseMoney); Money < TotalSum)
 								{
 									std::wcout << L"Деняг нема\n";
 									Sleep(1600);
 								}
-								else if (Money - totalSum > cashBox)
+								else if (Money - TotalSum > CashBox)
 								{
 									std::wcout << L"Нема здачи\n";
 									Sleep(1600);
 								}
 								else
 								{
-									std::wcout << L"Прянто: " << Money << " Сдача: " << Money - totalSum;
-									system("pause");
+									std::wcout << L"Прянто: " << Money << " Сдача: " << Money - TotalSum;
+									system("pause"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
 
-									for (size_t i = 0; i < checkSize; ++i)
+									CashIncome += TotalSum;
+									salesArr[CurrentId] += TotalSum;
+									CashBox += TotalSum;
+
+									for (size_t i = 0; i < CheckSize; ++i)
 									{
-										currentStorageSize -= countArrCheck[i];
+										currentStorageSize -= CountArrCheck[i];
 									}
 									CheckArrDeleter();
 									return;
@@ -94,12 +99,12 @@ void Sleing()
 						}
 						else if (Choose == L"2")
 						{
-							cardChance = rand() % 100 + 1;
-							sleepTimer = 100;
+							int cardChance = rand() % 100 + 1;
+							int sleepTimer = 100;
 
 
 							std::wcout << L"Карту приложи\n";
-							system("pause");
+							system("pause"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
 
 							if (cardChance <= 99)
 							{
@@ -115,7 +120,7 @@ void Sleing()
 							}
 							else
 							{
-								for (size_t i = 5; i < 0; --i)
+								for (size_t i = 5; i > 0; --i)
 								{
 									Beep(i * 160, 500);
 									std::wcout << i << " ";
@@ -125,30 +130,30 @@ void Sleing()
 
 								std::wcout << L"Успешно\n";
 								Sleep(1400);
-								nonCashIncome += totalSum;
-								salesArr[CurrentId] += totalSum;
+								NonCashIncome += TotalSum;
+								salesArr[CurrentId] += TotalSum;
 
-								for (size_t i = 0; i < checkSize; ++i)
+								for (size_t i = 0; i < CheckSize; ++i)
 								{
-									currentStorageSize -= countArrCheck[i];
+									currentStorageSize -= CountArrCheck[i];
 								}
 
 								CheckArrDeleter();
 								return;
 							}
 						}
-						else if (Choose == L"3")
+						else if (Choose == L"0")
 						{
 							break;
 						}
-						else if (Choose == L"/free" && CurrentStatus == L"Super Admun")
+						else if (Choose == L"/free" && CurrentStatus == L"SuperAdmin")
 						{
 							std::wcout << L"Оплачено\n";
 							Sleep(1600);
 
-							for (size_t i = 0; i < checkSize; ++i)
+							for (size_t i = 0; i < CheckSize; ++i)
 							{
-								currentStorageSize -= countArrCheck[i];
+								currentStorageSize -= CountArrCheck[i];
 							}
 							CheckArrDeleter();
 							return;
@@ -163,12 +168,12 @@ void Sleing()
 				{
 					break;
 				}
-				else if (Choose == L"3")
+				else if (Choose == L"0")
 				{
-					for (std::size_t i = 0; i < checkSize; ++i)
+					for (std::size_t i = 0; i < CheckSize; ++i)
 					{
-/*						int it = IsNotSame(idArrCheck[i], idArr, sizeSt);
-
+						/*
+						int it = IsNotSame(idArrCheck[i], idArr, sizeSt);
 						if (it == -1)
 						{
 							ArrPushBack(idArr, sizeSt);
@@ -188,9 +193,10 @@ void Sleing()
 						{
 							counterArr[it] += countArrCheck[i];
 							Count += counterArr[i];
-						}*/
+						}
+						*/
 
-						counterArr[idArrCheck[i] - 1] += countArrCheck[i];
+						counterArr[IdArrCheck[i] - 1] += CountArrCheck[i];
 					}
 
 					CheckArrDeleter();
@@ -207,9 +213,9 @@ void Sleing()
 		}
 		else if (IsNumber(ChooseId))
 		{
-			id = std::stoi(ChooseId);
+			Id = std::stoi(ChooseId) - 1;
 
-			if (id < 0 || id > sizeSt - 1)
+			if (Id < 0 || static_cast<size_t>(Id) >= sizeSt)
 			{
 				Err();
 			}
@@ -225,47 +231,60 @@ void Sleing()
 					Sleep(1600);
 					continue;
 				}
+
+				const std::size_t Count = std::stoull(ChooseCount);
+
+				if (Count == 0)
+				{
+					std::wcout << L"Отмена\n";
+					Sleep(1600);
+					continue;
+				}
+				
+				if (Count > counterArr[Id])
+				{
+					std::wcout << L"Недостаточно товара\n";
+					Sleep(1600);
+					continue;
+				}
+
+				const int CheckId = IsNotSame(Id, IdArrCheck, CheckSize);
+
+				std::wcout << L"ID: " << CheckId;
+				system("pause"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
+
+				if (CheckId == -1)
+				{
+					ArrPushBack(IdArrCheck, CheckSize);
+					ArrPushBack(NameArrCheck, CheckSize);
+					ArrPushBack(PriceArrCheck, CheckSize);
+					ArrPushBack(CountArrCheck, CheckSize);
+					ArrPushBack(TotalPriceArrCheck, CheckSize);
+
+					IdArrCheck[CheckSize] = idArr[Id];
+					NameArrCheck[CheckSize] = nameArr[Id];
+					CountArrCheck[CheckSize] = Count;
+					PriceArrCheck[CheckSize] = priceArr[Id];
+					TotalPriceArrCheck[CheckSize] = static_cast<double>(Count) * priceArr[Id];
+
+					counterArr[Id] -= Count;
+					TotalSum += static_cast<double>(Count) * priceArr[Id];
+
+					++CheckSize;
+				}
 				else
 				{
-					Count = std::stoull(ChooseCount);
-					int CheckId = IsNotSame(id, idArrCheck, checkSize);
+					CountArrCheck[CheckId] += Count;
+					TotalPriceArrCheck[CheckId] += static_cast<double>(Count) * priceArr[Id];
+					counterArr[Id] -= Count;
+					TotalSum += static_cast<double>(Count) * priceArr[Id];
+				}
 
-					std::wcout << L"ID: " << CheckId;
-					system("stpo");
-
-					if (CheckId == -1)
-					{
-						ArrPushBack(idArrCheck, checkSize);
-						ArrPushBack(nameArrCheck, checkSize);
-						ArrPushBack(priceArrCheck, checkSize);
-						ArrPushBack(countArrCheck, checkSize);
-						ArrPushBack(totalPriceArrCheck, checkSize);
-
-						idArrCheck[checkSize] = idArr[id];
-						nameArrCheck[checkSize] = nameArr[id];
-						countArrCheck[checkSize] = Count;
-						priceArrCheck[checkSize] = priceArr[id];
-						totalPriceArrCheck[checkSize] = Count * priceArr[id];
-
-						counterArr[id] -= Count;
-						totalSum += Count * priceArr[id];
-
-						++checkSize;
-					}
-					else
-					{
-						countArrCheck[CheckId] += Count;
-						totalPriceArrCheck[CheckId] += Count * priceArr[id];
-						counterArr[id] -= Count;
-						totalSum += Count * priceArr[id];
-					}
-
-					std::wcout << L"Товар добавлен\n";
-					Sleep(1600);
-					if (!bIsSelingBegin)
-					{
-						bIsSelingBegin = true;
-					}
+				std::wcout << L"Товар добавлен\n";
+				Sleep(1600);
+				if (!bIsSellingBegin)
+				{
+					bIsSellingBegin = true;
 				}
 			}
 		}
@@ -274,28 +293,35 @@ void Sleing()
 
 void PrintCheck(const double& totalSum)
 {
-	std::wcout << L"№ ID\t" << std::left << std::setw(50) << L"Название товара\t\t" << L"Цена за ед\t" << L"Кол-во\t\t" << L"Итого\n\n";
+	std::wcout << L"№ ID\t" << std::left << std::setw(50) << L"Название товара\t\t" << L"Цена за ед\t" << L"Кол-во\t\t"
+		<< L"Итого\n\n";
 
-	for (std::size_t i = 0; i < checkSize; ++i)
+	for (std::size_t i = 0; i < CheckSize; ++i)
 	{
-		std::wcout << i + 1 << L" " << idArrCheck[i] << " " << std::left << std::setw(40) << nameArrCheck[i] << L"\t" << std::fixed << std::setprecision(2) << priceArrCheck[i] << L"\t\t" << countArrCheck[i] << L"\t\t" << totalPriceArrCheck[i] << L"\n";
+		std::wcout << i + 1 << L" " << IdArrCheck[i] << " " << std::left << std::setw(40) << NameArrCheck[i] << L"\t" <<
+			std::fixed << std::setprecision(2) << PriceArrCheck[i] << L"\t\t" << CountArrCheck[i] << L"\t\t" <<
+			TotalPriceArrCheck[i] << L"\n";
 	}
+	
+	std::wcout << L"Итого: " << std::fixed << std::setprecision(2) << totalSum << '\n';
 
-	system("pause");
+	system("pause"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
 }
 
 void CheckArrDeleter()
 {
-	delete[] idArrCheck;
-	delete[] nameArrCheck;
-	delete[] countArrCheck;
-	delete[] priceArrCheck;
-	delete[] totalPriceArrCheck;
-
+	delete[] IdArrCheck;
+	delete[] NameArrCheck;
+	delete[] CountArrCheck;
+	delete[] PriceArrCheck;
+	delete[] TotalPriceArrCheck;
 	
-	idArrCheck = nullptr;
-	nameArrCheck = nullptr;
-	countArrCheck = nullptr;
-	priceArrCheck = nullptr;
-	totalPriceArrCheck = nullptr;
+	CheckSize = 0;
+
+
+	IdArrCheck = nullptr;
+	NameArrCheck = nullptr;
+	CountArrCheck = nullptr;
+	PriceArrCheck = nullptr;
+	TotalPriceArrCheck = nullptr;
 }

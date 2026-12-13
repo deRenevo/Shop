@@ -3,19 +3,19 @@
 	
 #include "Storage.h"
 
-extern std::size_t checkSize;
-extern std::size_t* idArrCheck;
-extern std::wstring* nameArrCheck;
-extern std::size_t* countArrCheck;
-extern double* priceArrCheck;
-extern double* totalPriceArrCheck;
+extern std::size_t CheckSize;
+extern std::size_t* IdArrCheck;
+extern std::wstring* NameArrCheck;
+extern std::size_t* CountArrCheck;
+extern double* PriceArrCheck;
+extern double* TotalPriceArrCheck;
 
-extern double cashIncome;
-extern double nonCashIncome;
-extern double cashBox;
+extern double CashIncome;
+extern double NonCashIncome;
+extern double CashBox;
 
 
-void Sleing();
+void Selling();
 void PrintCheck(const double& totalSum);
 void CheckArrDeleter();
 

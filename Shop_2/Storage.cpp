@@ -22,7 +22,7 @@ void CreateStorage(int mode)
 	{
 		const size_t staticSize = 10;
 
-		size_t idArrStatic[staticSize]{ 1,2,3,4,5,6,7,8,9,10 };
+		size_t idArrStatic[staticSize]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
 		std::wstring nameArrStatic[staticSize]
 		{
@@ -38,8 +38,8 @@ void CreateStorage(int mode)
 			L"Chat GPT5 PRO",
 		};
 
-		size_t countArrStatic[staticSize]{ 500, 500, 500, 500, 500, 500, 500, 500, 500, 500 };
-		double priceArrStatic[staticSize]{ 100., 200., 300., 400., 400., 500, 300., 400, 500., 50000. };
+		size_t countArrStatic[staticSize]{500, 500, 500, 500, 500, 500, 500, 500, 500, 500};
+		double priceArrStatic[staticSize]{100., 200., 300., 400., 400., 500, 300., 400, 500., 50000.};
 
 		sizeSt = staticSize;
 		idArr = new size_t[sizeSt];
@@ -61,7 +61,6 @@ void CreateStorage(int mode)
 	}
 	else if (mode == 1)
 	{
-
 	}
 	else
 	{
@@ -71,18 +70,20 @@ void CreateStorage(int mode)
 
 void CreateCustomStorage()
 {
+	bIsStorageCreated = true;
+
 	std::wstring Choose;
 
 	while (true)
 	{
-		system("cls");
+		system("cls"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
 		wprintf(L"Создание склада\n1-Добавить товар\n2-Выйти\nВвод: ");
 		GetLine(Choose);
 		if (Choose == L"1")
 		{
 			AddNewProduct();
 		}
-		else if (L"2")
+		else if (Choose == L"2")
 		{
 			break;
 		}
@@ -97,18 +98,19 @@ void ShowStorage(int mode)
 {
 	if (mode == 0)
 	{
-		system("cls");
+		system("cls"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
 
 		std::wcout << L"ID\t" << std::left << std::setw(40) << L"Название товара\t" << L"Кол-во\t" << L"Цена\n\n";
 
 		for (size_t i = 0; i < sizeSt; ++i)
 		{
-			std::wcout << idArr[i] << L"\t" << std::left << std::setw(20) << nameArr[i] << L"\t\t\t" << counterArr[i] << L"\t" << priceArr[i] << std::endl;
+			std::wcout << idArr[i] << L"\t" << std::left << std::setw(20) << nameArr[i] << L"\t\t\t" << counterArr[i] <<
+				L"\t" << priceArr[i] << '\n';
 		}
 	}
 	else if (mode == 1)
 	{
-		system("cls");
+		system("cls"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
 
 		std::wcout << L"Попоолнение склада\n\n\n";
 
@@ -116,10 +118,12 @@ void ShowStorage(int mode)
 
 		for (size_t i = 0; i < sizeSt; ++i)
 		{
-			std::wcout << idArr[i] << L"\t" << std::left << std::setw(20) << nameArr[i] << L"\t\t\t" << counterArr[i] << std::endl;
+			std::wcout << idArr[i] << L"\t" << std::left << std::setw(20) << nameArr[i] << L"\t\t\t" << counterArr[i] <<
+				'\n';
 		}
-		std::wcout << std::endl << std::endl;
-		std::wcout << L"Заполненость склада: " << currentStorageSize << L"из " << maxStorageSize << std::endl << std::endl;
+		std::wcout << '\n' << '\n';
+		std::wcout << L"Заполненость склада: " << currentStorageSize << L"из " << maxStorageSize << '\n' <<
+			'\n';
 	}
 	else if (mode == 2)
 	{
@@ -131,10 +135,12 @@ void ShowStorage(int mode)
 
 		for (size_t i = 0; i < sizeSt; ++i)
 		{
-			std::wcout << idArr[i] << L"\t" << std::left << std::setw(20) << nameArr[i] << L"\t\t\t" << counterArr[i] << std::endl;
+			std::wcout << idArr[i] << L"\t" << std::left << std::setw(20) << nameArr[i] << L"\t\t\t" << counterArr[i] <<
+				'\n';
 		}
-		std::wcout << std::endl << std::endl;
-		std::wcout << L"Заполненость склада: " << currentStorageSize << L"из " << maxStorageSize << std::endl << std::endl;
+		std::wcout << '\n' << '\n';
+		std::wcout << L"Заполненость склада: " << currentStorageSize << L"из " << maxStorageSize << '\n' <<
+			'\n';
 	}
 	else if (mode == 3)
 	{
@@ -146,9 +152,10 @@ void ShowStorage(int mode)
 
 		for (size_t i = 0; i < sizeSt; ++i)
 		{
-			std::wcout << idArr[i] << L"\t" << std::left << std::setw(20) << nameArr[i] << L"\t\t\t" << counterArr[i] << std::endl;
+			std::wcout << idArr[i] << L"\t" << std::left << std::setw(20) << nameArr[i] << L"\t\t\t" << counterArr[i] <<
+				'\n';
 		}
-		std::wcout << std::endl << std::endl;
+		std::wcout << '\n' << '\n';
 	}
 	else if (mode == 4)
 	{
@@ -160,14 +167,15 @@ void ShowStorage(int mode)
 
 		for (size_t i = 0; i < sizeSt; ++i)
 		{
-			std::wcout << idArr[i] << L"\t" << std::left << std::setw(20) << nameArr[i] << L"\t\t\t" << std::endl;
+			std::wcout << idArr[i] << L"\t" << std::left << std::setw(20) << nameArr[i] << L"\t\t\t" << '\n';
 		}
-		std::wcout << std::endl << std::endl;
-		std::wcout << L"Заполненость склада: " << currentStorageSize << L"из " << maxStorageSize << std::endl << std::endl;
+		std::wcout << '\n' << '\n';
+		std::wcout << L"Заполненость склада: " << currentStorageSize << L"из " << maxStorageSize << '\n' <<
+			'\n';
 	}
 	else
 	{
-		std::wcerr << "Error" << std::endl;
+		std::wcerr << "Error" << '\n';
 	}
 }
 
@@ -193,7 +201,7 @@ void AddProduct()
 		{
 			id = std::stoi(chooseId) - 1;
 
-			if (id < 0 || id > sizeSt - 1)
+			if (id < 0 || static_cast<size_t>(id) >= sizeSt)
 			{
 				Err();
 			}
@@ -216,7 +224,8 @@ void AddProduct()
 						while (true)
 						{
 							system("cls");
-							std::wcout << nameArr[id] << L"\t" << counterArr[id] << L"------> " << counterArr[id] + count << std::endl << std::endl << L"Подтвердить\n1 - ДА\n2 - НЕТ\nВВОД: ";
+							std::wcout << nameArr[id] << L"\t" << counterArr[id] << L"------> " << counterArr[id] +
+								count << '\n' << '\n' << L"Подтвердить\n1 - ДА\n2 - НЕТ\nВВОД: ";
 
 							GetLine(choose);
 
@@ -228,20 +237,19 @@ void AddProduct()
 								Sleep(1500);
 								break;
 							}
-							else if (choose == L"2")
+							if (choose == L"2")
 							{
 								std::wcout << "Отмена пополнения " << nameArr[id] << L"\n";
 								Sleep(1500);
 								break;
 							}
-							else
+
 							{
 								Err();
 							}
 						}
 					}
 				}
-
 			}
 		}
 		else
@@ -269,11 +277,12 @@ void RemoveProduct()
 			Sleep(1500);
 			return;
 		}
-		else if (IsNumber(chooseId))
+
+		if (IsNumber(chooseId))
 		{
 			id = std::stoi(chooseId) - 1;
 
-			if (id < 0 || id > sizeSt - 1)
+			if (id < 0 || static_cast<size_t>(id) >= sizeSt)
 			{
 				Err();
 			}
@@ -296,7 +305,8 @@ void RemoveProduct()
 						while (true)
 						{
 							system("cls");
-							std::wcout << nameArr[id] << L"\t" << counterArr[id] << L"------> " << counterArr[id] + count << std::endl << std::endl << L"Подтвердить\n1 - ДА\n2 - НЕТ\nВВОД: ";
+							std::wcout << nameArr[id] << L"\t" << counterArr[id] << L"------> " << counterArr[id] +
+								count << '\n' << '\n' << L"Подтвердить\n1 - ДА\n2 - НЕТ\nВВОД: ";
 
 							GetLine(choose);
 
@@ -308,20 +318,17 @@ void RemoveProduct()
 								Sleep(1500);
 								break;
 							}
-							else if (choose == L"2")
+							if (choose == L"2")
 							{
 								std::wcout << "Отмена пополнения " << nameArr[id] << L"\n";
 								Sleep(1500);
 								break;
 							}
-							else
-							{
-								Err();
-							}
+
+							Err();
 						}
 					}
 				}
-
 			}
 		}
 	}
@@ -391,7 +398,6 @@ void DeleteProduct()
 					Err();
 				}
 			}
-
 		}
 	}
 }
@@ -418,7 +424,7 @@ void ChangePrice()
 		{
 			id = std::stoi(chooseId) - 1;
 
-			if (id < 0 || id > sizeSt - 1)
+			if (id < 0 || static_cast<size_t>(id) >= sizeSt)
 			{
 				Err();
 			}
@@ -441,7 +447,8 @@ void ChangePrice()
 						while (true)
 						{
 							system("cls");
-							std::wcout << nameArr[id] << L"\t" << priceArr[id] << L"------> " << priceArr[id] + price << std::endl << std::endl << L"Подтвердить\n1 - ДА\n2 - НЕТ\nВВОД: ";
+							std::wcout << nameArr[id] << L"\t" << priceArr[id] << L"------> " << priceArr[id] + price <<
+								'\n' << '\n' << L"Подтвердить\n1 - ДА\n2 - НЕТ\nВВОД: ";
 
 							GetLine(choose);
 
@@ -453,20 +460,18 @@ void ChangePrice()
 								Sleep(1500);
 								break;
 							}
-							else if (choose == L"2")
+
+							if (choose == L"2")
 							{
 								std::wcout << "Отмена пополнения " << nameArr[id] << L"\n";
 								Sleep(1500);
 								break;
 							}
-							else
-							{
-								Err();
-							}
+
+							Err();
 						}
 					}
 				}
-
 			}
 		}
 		else
@@ -482,13 +487,13 @@ void ChangeStorage()
 	{
 		system("cls");
 
-		std::wcout << L"===========Редактирование склада" << std::endl << std::endl;
+		std::wcout << L"===========Редактирование склада" << '\n' << '\n';
 
-		std::wcout << L"1 - Добавить товар" << std::endl;
-		std::wcout << L"2 - Изменить название" << std::endl;
-		std::wcout << L"3 - Удалить товар" << std::endl;
-		std::wcout << L"4 - Изменить лимиты" << std::endl;
-		std::wcout << L"0 - Выход" << std::endl;
+		std::wcout << L"1 - Добавить товар" << '\n';
+		std::wcout << L"2 - Изменить название" << '\n';
+		std::wcout << L"3 - Удалить товар" << '\n';
+		std::wcout << L"4 - Изменить лимиты" << '\n';
+		std::wcout << L"0 - Выход" << '\n';
 
 		std::wstring choose;
 		GetLine(choose);
@@ -533,7 +538,7 @@ void ChangeProductName()
 
 		if (chooseId == L"exit" || chooseId == L"Exit")
 		{
-			std::wcout << L"Отмена" << std::endl << std::endl;
+			std::wcout << L"Отмена" << '\n' << '\n';
 			Sleep(1500);
 			return;
 		}
@@ -593,13 +598,13 @@ void AddNewProduct()
 
 			if (chooseName == L"exit" || chooseName == L"Exit")
 			{
-				std::wcout << L"Отмена" << std::endl << std::endl;
+				std::wcout << L"Отмена" << '\n' << '\n';
 				Sleep(1500);
 				return;
 			}
 			if (chooseName.size() < 3 || chooseName.size() > 40)
 			{
-				std::wcout << L"Ошибка длины название товара" << std::endl << std::endl;
+				std::wcout << L"Ошибка длины название товара" << '\n' << '\n';
 				Sleep(1500);
 				continue;
 			}
@@ -609,7 +614,7 @@ void AddNewProduct()
 			}
 			else
 			{
-				std::wcout << L"Данный товар уже есть на складе" << std::endl << std::endl;
+				std::wcout << L"Данный товар уже есть на складе" << '\n' << '\n';
 				continue;
 			}
 		}
@@ -623,7 +628,7 @@ void AddNewProduct()
 			GetLine(chooseCount);
 			if (chooseCount == L"exit" || chooseCount == L"Exit")
 			{
-				std::wcout << L"Отмена" << std::endl << std::endl;
+				std::wcout << L"Отмена" << '\n' << '\n';
 				Sleep(1500);
 				return;
 			}
@@ -634,7 +639,8 @@ void AddNewProduct()
 				if (count < 0 || count > maxStorageSize - currentStorageSize)
 				{
 					std::wcout << L"Некорректное количество\n\n\n";
-					std::wcout << L"Заполненость склада: " << currentStorageSize << L"из " << maxStorageSize << std::endl << std::endl;
+					std::wcout << L"Заполненость склада: " << currentStorageSize << L"из " << maxStorageSize <<
+						'\n' << '\n';
 					Sleep(2000);
 				}
 				else
@@ -653,7 +659,7 @@ void AddNewProduct()
 			GetLine(choosePrice);
 			if (choosePrice == L"exit" || choosePrice == L"Exit")
 			{
-				std::wcout << L"Отмена" << std::endl << std::endl;
+				std::wcout << L"Отмена" << '\n' << '\n';
 				Sleep(1500);
 				return;
 			}
@@ -676,10 +682,10 @@ void AddNewProduct()
 		while (true)
 		{
 			system("cls");
-			std::wcout << L"Новый товар: " << chooseName << std::endl;
-			std::wcout << L"Кол-во: " << chooseCount << std::endl;
-			std::wcout << L"цена: " << std::fixed << std::setprecision << choosePrice << std::endl;
-			std::wcout << L"Подтвердить: \n1 - да\n2 - нет" << std::endl;
+			std::wcout << L"Новый товар: " << chooseName << '\n';
+			std::wcout << L"Кол-во: " << chooseCount << '\n';
+			std::wcout << L"цена: " << std::fixed << std::setprecision << choosePrice << '\n';
+			std::wcout << L"Подтвердить: \n1 - да\n2 - нет" << '\n';
 
 			GetLine(choose);
 
@@ -697,12 +703,12 @@ void AddNewProduct()
 				priceArr[sizeSt - 1] = price;
 				currentStorageSize += count;
 
-				std::wcout << L"Успешно" << std::endl;
+				std::wcout << L"Успешно" << '\n';
 				return;
 			}
 			else if (choose == L"2")
 			{
-				std::wcout << L"Отмена" << std::endl << std::endl;
+				std::wcout << L"Отмена" << '\n' << '\n';
 				Sleep(1500);
 				break;
 			}
