@@ -16,29 +16,25 @@ bool Login()
 		{
 			return false;
 		}
-		else
+
+		std::wcout << L"Введите пароль: ";
+		GetLine(Pass);
+
+		for (size_t i = 0; i < UserSize; ++i)
 		{
-			std::wcout << L"Введите пароль: ";
-			GetLine(Pass);
-
-			for (size_t i = 0; i < UserSize; ++i)
+			if (Login == LoginArray[i] && Pass == PassArray[i])
 			{
-				if (Login == LoginArray[i] && Pass == PassArray[i])
-				{
-					std::wcout << L"Добро пожаловать: " << LoginArray[i] << '\n';
-					std::wcout << L"Уровень доступа: " << StatusArray[i] << '\n';
-					CurrentId = UserId[i];
-					CurrentStatus = StatusArray[i];
-					return true;
-				}
+				std::wcout << L"Добро пожаловать: " << LoginArray[i] << '\n';
+				std::wcout << L"Уровень доступа: " << StatusArray[i] << '\n';
+				CurrentId = UserId[i];
+				CurrentStatus = StatusArray[i];
+				return true;
 			}
-
-			std::wcout << L"Неверно давай по новой" << '\n' << '\n';
-			Sleep(1500);
 		}
-	}
 
-	return false;
+		std::wcout << L"Неверно давай по новой" << '\n' << '\n';
+		Sleep(1500);
+	}
 }
 
 void Start()
@@ -57,25 +53,23 @@ void Start()
 
 						wprintf(L"Создать кастомный склад?\n1-Да\n2-Используется дефлот\nВвод: ");
 
-						std::wstring choose;
+						std::wstring Choose;
 
-						GetLine(choose);
+						GetLine(Choose);
 
-						if (choose == L"1")
+						if (Choose == L"1")
 						{
 							CreateCustomStorage();
 							break;
 						}
-						else if (choose == L"2")
+
+						if (Choose == L"2")
 						{
 							CreateStorage();
 							break;
 						}
-						else
-						{
-							Err();
-							continue;
-						}
+
+						Err();
 					}
 				}
 
@@ -131,7 +125,7 @@ void SuperAdminMenu()
 		else if (choose == L"2")
 		{
 			ShowStorage();
-			system("pause");  // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
+			system("pause"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
 		}
 		else if (choose == L"3")
 		{
