@@ -85,7 +85,7 @@ void Start()
 			}
 			else
 			{
-				std::wcerr << L"\n\LOGIN ERROR\n\n";
+				std::wcerr << L"\nLOGIN ERROR\n\n";
 			}
 		}
 		else
