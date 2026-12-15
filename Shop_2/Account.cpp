@@ -510,6 +510,78 @@ bool CheckPass(const std::wstring& string)
 	return false;
 }
 
+void ChangeFine()
+{
+	std::wstring chooseId, choose, chooseFine;
+	int id;
+
+	double fine = 0.;
+
+	while (true)
+	{
+		if (CurrentStatus != L"SuperAdmin")
+		{
+			wprintf(L"Ошибка статуса");
+			Sleep(1200);
+			return;
+		}
+
+		ShowUsers(1);
+
+		wprintf(L"ВВедите ID или exit");
+		GetLine(chooseId);
+
+		if (chooseId == L"Exit" || chooseId == L"exit")
+		{
+			std::wcout << L"Отмена";
+			break;
+		}
+
+		if (IsNumber(chooseId))
+		{
+			id = std::stoi(chooseId);
+
+			while (true)
+			{
+				system("cls");
+				std::wcout << L"Введите штраф\nВвод";
+				GetLine(choose);
+
+				if (IsNumber(choose))
+				{
+					fine = std::stod(choose);
+				}
+
+				while (true)
+				{
+					std::wcout << L"Подтвердите\n1.Да\n2.Отмена \nВвод:";
+
+					GetLine(choose);
+
+					if (choose == L"1")
+					{
+						break;
+					}
+
+					if (choose == L"2")
+					{
+						return;
+					}
+
+					Err();
+				}
+			}
+
+			fineArr[id] += fine;
+		}
+		else
+		{
+			Err();
+			break;
+		}
+	}
+}
+
 void CreateSet()
 {
 	for (wchar_t i = L'0'; i <= L'9'; ++i)
@@ -575,7 +647,7 @@ void DeleteAccount()
 						wprintf(L"Выход");
 						return;
 					}
-					
+
 
 
 					if (pass == PassArray[CurrentId] && pass == verifyPass)

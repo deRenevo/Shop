@@ -577,8 +577,50 @@ void ChangeProductName()
 
 void ChangeMaxStorageLimits()
 {
-	std::cout << "Не тут пока нету";
+	std::wstring ChooseSize, Choose;
+	std::size_t Size = 0;
+
+	while (true)
+	{
+		system("cls");
+
+		if (CurrentStatus != L"SuperAdmin")
+		{
+			wprintf(L"Ошибка статуса");
+			Sleep(1200);
+			return;
+		}
+
+		std::wcout << L"Текущий размер склада: " << maxStorageSize;
+		std::wcout << L"Введите нвоый лемит или exit: ";
+
+		GetLine(ChooseSize);
+
+		if (ChooseSize == L"exit" || ChooseSize == L"Exit")
+		{
+			return;
+		}
+
+		if (IsNumber(ChooseSize))
+		{
+			Size = std::stoull(ChooseSize);
+
+			if (Size < currentStorageSize)
+			{
+				Err();
+				continue;
+			}
+
+			maxStorageSize = Size;
+
+			std::wcout << L"Успешно\n";
+			std::wcout << L"Ожидание ответа сервера...\n";
+			Sleep(5000000);
+			return;
+		}
+	}
 }
+
 
 void AddNewProduct()
 {

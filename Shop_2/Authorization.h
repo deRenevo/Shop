@@ -8,8 +8,11 @@
 
 void Start();
 bool Login();
+bool Logout();
 
 void SuperAdminMenu();
+void Admin();
+void User();
 
 
 #endif // !_AUTHORIZATION_H_

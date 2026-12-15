@@ -325,3 +325,17 @@ void CheckArrDeleter()
 	PriceArrCheck = nullptr;
 	TotalPriceArrCheck = nullptr;
 }
+
+void ShowIncome()
+{
+	system("cls"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
+
+	std::wcout << L"Наличные в кассе: " << CashIncome << '\n';
+	std::wcout << L"Безаличные в кассе: " << NonCashIncome << '\n';
+	std::wcout << L"Ваши продажи: " << salesArr[CurrentId] << '\n';
+	std::wcout << L"Ваша премия: " << salesArr[CurrentId] << '\n';
+	std::wcout << L"Ваши штрафы: " << fineArr[CurrentId] << '\n';
+	std::wcout << L"Доход: " << CashIncome + NonCashIncome << '\n';
+
+	system("pause"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
+}

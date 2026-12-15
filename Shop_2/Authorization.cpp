@@ -77,11 +77,11 @@ void Start()
 			}
 			else if (CurrentStatus == L"Admin")
 			{
-				std::wcout << L"Admin" << '\n';
+				Admin();
 			}
 			else if (CurrentStatus == L"User")
 			{
-				std::wcout << L"User" << '\n';
+				User();
 			}
 			else
 			{
@@ -90,9 +90,10 @@ void Start()
 		}
 		else
 		{
-			std::wcout << L"Всего доброго!" << '\n';
-			Sleep(1500);
-			break;
+			if (Logout())
+			{
+				break;
+			}
 		}
 	}
 }
@@ -118,7 +119,7 @@ void SuperAdminMenu()
 		std::wstring choose;
 		GetLine(choose);
 
-		if (choose == L"1")
+		if (choose == L"1" && sizeSt > 0)
 		{
 			Selling();
 		}
@@ -127,15 +128,15 @@ void SuperAdminMenu()
 			ShowStorage();
 			system("pause"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
 		}
-		else if (choose == L"3")
+		else if (choose == L"3" && sizeSt > 0)
 		{
 			AddProduct();
 		}
-		else if (choose == L"4")
+		else if (choose == L"4" && sizeSt > 0)
 		{
 			RemoveProduct();
 		}
-		else if (choose == L"5")
+		else if (choose == L"5" && sizeSt > 0)
 		{
 			ChangePrice();
 		}
@@ -149,11 +150,95 @@ void SuperAdminMenu()
 		}
 		else if (choose == L"8")
 		{
-			return;
+			ShowIncome();
 		}
 		else
 		{
 			Err();
 		}
 	}
+}
+
+void Admin()
+{
+	while (true)
+	{
+		system("cls"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
+
+		std::wcout << L"1 - Начать продажу" << '\n';
+		std::wcout << L"2 - Показать склад" << '\n';
+		std::wcout << L"3 - Пополнить товары" << '\n';
+		std::wcout << L"4 - Списать товары" << '\n';
+		std::wcout << L"5 - Изменить сотрудников" << '\n';
+		std::wcout << L"6 - Отчет о прибыли" << '\n';
+		std::wcout << L"0 - Выход" << '\n';
+		std::wcout << L"Ввод: " << '\n';
+
+		std::wstring choose;
+		GetLine(choose);
+
+		if (choose == L"1" && sizeSt > 0)
+		{
+			Selling();
+		}
+		else if (choose == L"2")
+		{
+			ShowStorage();
+			system("pause"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
+		}
+		else if (choose == L"3" && sizeSt > 0)
+		{
+			AddProduct();
+		}
+		else if (choose == L"4" && sizeSt > 0)
+		{
+			RemoveProduct();
+		}
+		else if (choose == L"5")
+		{
+			ChangeAccounts();
+		}
+		else if (choose == L"6")
+		{
+			ShowIncome();
+		}
+		else
+		{
+			Err();
+		}
+	}
+}
+
+void User()
+{
+}
+
+bool Logout()
+{	
+	std::wstring Choose;
+
+	while (true)
+	{
+		system("cls"); // NOLINT(concurrency-mt-unsafe, bugprone-command-processor)
+
+		std::wcout << L"Для выхода введите пароль или exit для возврата\nВвод: ";
+
+		GetLine(Choose);
+
+		if (Choose == L"exit" || Choose == L"Exit")
+		{
+			return false;
+		}
+
+		if (Choose == PassArray[CurrentId] || Choose == PassArray[0])
+		{
+			std::wcout << L"Всего доброго!" << '\n';
+			Sleep(1500);
+			return true;
+		}
+
+		Err();
+	}
+
+	return false;
 }
