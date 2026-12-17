@@ -158,7 +158,8 @@
     </Link>
   </ItemDefinitionGroup>
   <Target Name="BuildRustGui" BeforeTargets="Link">
-    <Exec Command="cargo build --manifest-path &quot;$(ProjectDir)rust-ui\Cargo.toml&quot; --release --target $(RustTarget)" />
+    <Exec Command="cargo build --manifest-path &quot;$(ProjectDir)rust-ui\Cargo.toml&quot; --release --locked --target $(RustTarget)" />
+    <Copy SourceFiles="$(ProjectDir)rust-ui\target\$(RustTarget)\release\shop_gui.dll.lib" DestinationFiles="$(ProjectDir)rust-ui\target\$(RustTarget)\release\shop_gui.lib" Condition="Exists('$(ProjectDir)rust-ui\target\$(RustTarget)\release\shop_gui.dll.lib') And !Exists('$(ProjectDir)rust-ui\target\$(RustTarget)\release\shop_gui.lib')" />
   </Target>
   <Target Name="CopyRustGuiRuntime" AfterTargets="Build">
     <Copy SourceFiles="$(ProjectDir)rust-ui\target\$(RustTarget)\release\shop_gui.dll" DestinationFolder="$(OutDir)" />

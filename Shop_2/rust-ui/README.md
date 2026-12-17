@@ -13,6 +13,13 @@ On startup, choose the standard inventory or an empty custom inventory. The
 GUI provides sign-in, checkout, stock and price management, employee accounts,
 roles, fines, and income reports.
 
+## Download a ready-to-run Windows build
+
+Push a version tag such as `v1.0.0` to start the Windows release workflow. It
+publishes `Shop-windows-x64-v1.0.0.zip` to GitHub Releases. Extract the ZIP and
+run `Shop_2.exe`; keep `shop_gui.dll` beside it. The package includes a copy of
+this README as `README.txt`.
+
 The sample accounts are `Admin` / `Admin`, `User 1` / `User 1`, and `User 2` /
 `User 2`. Data remains in memory and resets when the application closes, as it
 did in the original console application.

@@ -1,0 +1,64 @@
+name: Windows release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Build Windows application
+        shell: pwsh
+        run: |
+          $package = Join-Path $env:GITHUB_WORKSPACE "package"
+          New-Item -ItemType Directory -Force -Path $package | Out-Null
+          $env:RUSTFLAGS = "-C target-feature=+crt-static"
+          msbuild Shop_2/Shop_2.vcxproj `
+            /m `
+            /p:Configuration=Release `
+            /p:Platform=x64 `
+            /p:PlatformToolset=v143 `
+            "/p:OutDir=$package\"
+          if ($LASTEXITCODE -ne 0) {
+            throw "MSBuild failed with exit code $LASTEXITCODE"
+          }
+          if (-not (Test-Path (Join-Path $package "Shop_2.exe"))) {
+            throw "Build did not produce Shop_2.exe"
+          }
+          if (-not (Test-Path (Join-Path $package "shop_gui.dll"))) {
+            throw "Build did not produce shop_gui.dll"
+          }
+          $crtDirectory = Join-Path $env:VCToolsRedistDir "x64\Microsoft.VC143.CRT"
+          if (-not (Test-Path $crtDirectory)) {
+            throw "Could not locate the Visual C++ 14.3 runtime"
+          }
+          Copy-Item "$crtDirectory\*.dll" $package
+          Copy-Item Shop_2/rust-ui/README.md $package/README.txt
+          Compress-Archive -Path "$package/*" `
+            -DestinationPath "Shop-windows-x64-$env:GITHUB_REF_NAME.zip" `
+            -CompressionLevel Optimal
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Shop-windows-x64-${{ github.ref_name }}.zip
+          generate_release_notes: true
