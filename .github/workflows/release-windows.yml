@@ -46,11 +46,6 @@ jobs:
           if (-not (Test-Path (Join-Path $package "shop_gui.dll"))) {
             throw "Build did not produce shop_gui.dll"
           }
-          $crtDirectory = Join-Path $env:VCToolsRedistDir "x64\Microsoft.VC143.CRT"
-          if (-not (Test-Path $crtDirectory)) {
-            throw "Could not locate the Visual C++ 14.3 runtime"
-          }
-          Copy-Item "$crtDirectory\*.dll" $package
           Copy-Item Shop_2/rust-ui/README.md $package/README.txt
           Compress-Archive -Path "$package/*" `
             -DestinationPath "Shop-windows-x64-$env:GITHUB_REF_NAME.zip" `
