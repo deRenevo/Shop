@@ -363,5 +363,6 @@ MigrationBackup/
 FodyWeavers.xsd
 
 build
+Shop_2/rust-ui/target/
 .vs
 .vscode

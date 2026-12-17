@@ -1,0 +1,10 @@
+[package]
+name = "shop_gui"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "wgpu", "wayland", "x11"] }

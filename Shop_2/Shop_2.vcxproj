@@ -25,6 +25,12 @@
     <RootNamespace>Shop2</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Platform)'=='x64'">
+    <RustTarget>x86_64-pc-windows-msvc</RustTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Platform)'=='Win32'">
+    <RustTarget>i686-pc-windows-msvc</RustTarget>
+  </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
@@ -140,21 +146,21 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Account.cpp" />
-    <ClCompile Include="Authorization.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="Selling.cpp" />
-    <ClCompile Include="ServiceFunction.cpp" />
-    <ClCompile Include="Storage.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Account.h" />
-    <ClInclude Include="Authorization.h" />
-    <ClInclude Include="Selling.h" />
-    <ClInclude Include="ServiceFunction.h" />
-    <ClInclude Include="Storage.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+  <ItemDefinitionGroup>
+    <Link>
+      <AdditionalDependencies>shop_gui.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)rust-ui\target\$(RustTarget)\release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <Target Name="BuildRustGui" BeforeTargets="Link">
+    <Exec Command="cargo build --manifest-path &quot;$(ProjectDir)rust-ui\Cargo.toml&quot; --release --target $(RustTarget)" />
+  </Target>
+  <Target Name="CopyRustGuiRuntime" AfterTargets="Build">
+    <Copy SourceFiles="$(ProjectDir)rust-ui\target\$(RustTarget)\release\shop_gui.dll" DestinationFolder="$(OutDir)" />
+  </Target>
 </Project>
